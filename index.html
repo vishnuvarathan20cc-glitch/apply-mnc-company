@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stylish ID Card</title>
+
+<style>
+    body {
+        background: linear-gradient(to right, #74ebd5, #9face6);
+        font-family: Arial, sans-serif;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+    }
+
+    .id-card {
+        width: 320px;
+        background: #fff;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        border: 3px solid #4facfe;
+        text-align: center;
+        position: relative;
+    }
+
+    .header {
+        background: linear-gradient(to right, #4facfe, #00f2fe);
+        color: white;
+        padding: 15px;
+    }
+
+    .header h2 {
+        margin: 0;
+    }
+
+    .photo {
+        margin-top: 15px;
+    }
+
+    .photo img {
+        width: 110px;
+        height: 110px;
+        border-radius: 50%;
+        border: 4px solid #4facfe;
+        object-fit: cover;
+    }
+
+    .upload {
+        margin-top: 10px;
+    }
+
+    .details {
+        padding: 15px 20px;
+        text-align: left;
+    }
+
+    .details p {
+        margin: 6px 0;
+        font-size: 14px;
+    }
+
+    .details span {
+        font-weight: bold;
+        color: #333;
+    }
+
+    .footer {
+        background: #4facfe;
+        color: white;
+        padding: 10px;
+        font-size: 12px;
+    }
+
+    /* Decorative ribbon */
+    .ribbon {
+        position: absolute;
+        top: 10px;
+        right: -40px;
+        background: red;
+        color: white;
+        padding: 5px 40px;
+        transform: rotate(45deg);
+        font-size: 12px;
+    }
+
+</style>
+</head>
+<body>
+
+<div class="id-card">
+
+    <div class="ribbon">STUDENT</div>
+
+    <div class="header">
+        <h2>ABC SCHOOL</h2>
+        <p>ID CARD</p>
+    </div>
+
+    <div class="photo">
+        <img id="profilePic" src="https://via.placeholder.com/110" alt="Photo">
+    </div>
+
+    <div class="upload">
+        <input type="file" accept="image/*" onchange="loadImage(event)">
+    </div>
+
+    <div class="details">
+        <p><span>Name:</span> John Doe</p>
+        <p><span>Class:</span> 10-A</p>
+        <p><span>ID:</span> 123456</p>
+        <p><span>DOB:</span> 01/01/2010</p>
+        <p><span>Phone:</span> 9876543210</p>
+    </div>
+
+    <div class="footer">
+        Valid 2025-26
+    </div>
+
+</div>
+
+<script>
+function loadImage(event) {
+    const image = document.getElementById('profilePic');
+    image.src = URL.createObjectURL(event.target.files[0]);
+}
+</script>
+
+</body>
+</html>
